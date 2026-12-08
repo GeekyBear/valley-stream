@@ -46,6 +46,9 @@ internal sealed class ViewerMail
         this.Context.OnSaveClosed(() => this.Data = new ViewerMailData());
 
         this.Review.Register();
+
+        // show the newest viewer letters first
+        new LetterCollection(this.Context, () => this.Data.Letters.Select(letter => letter.Id).Reverse()).Register();
     }
 
     /// <summary>Create a letter with the viewer's text. Only call this when the game is in a safe state.</summary>

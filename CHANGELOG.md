@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.9.0 (beta)
+
+First public version.
+
+- **Viewer letters:** a channel point reward sends a letter which arrives the next morning, signed by the viewer and sometimes with a gift. Old letters are in the Collections tab, with a purple envelope.
+- **Polls:** start one with `F8`, and viewers vote in chat.
+- **Animal names:** a reward names your next farm animal after the viewer.
+- **Chat gifts:** a reward or bits send a random item from your list.
+- **Chat mode:** chat commands with cooldowns, for channels without channel points.
+- **Moderation:** a word filter, and optional manual approval for letters and names.
+- Options in the game through Generic Mod Config Menu.
+- English and Spanish.
+
+### Known limitations
+
+- Channel points and bits were tested with simulated events, but not yet on an affiliate channel.
+- Twitch doesn't resend redemptions made while the game is closed.
+- In multiplayer, the mod only works for the host.

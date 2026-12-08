@@ -4,13 +4,19 @@
 
 Mod de Stardew Valley (SMAPI) para que los viewers de Twitch participen en la partida del streamer de forma cozy, sin romperla nunca.
 
-**Estado:** 0.1.0, en desarrollo. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales y regalos del chat a la partida.
+**Estado:** 0.9.0 beta. Los [cambios de cada versión](CHANGELOG.md) están en inglés. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales y regalos del chat a la partida.
 
 ## Requisitos
 
 - Stardew Valley 1.6.9 o posterior y [SMAPI](https://smapi.io) 4.1 o posterior
 - [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) (opcional)
 - Para compilar: SDK de .NET 6 o posterior
+
+## Instalar
+
+1. Instalá SMAPI.
+2. Descargá el mod de la [página de releases](https://github.com/GeekyBear/valley-stream/releases) y descomprimilo en `Stardew Valley/Mods`.
+3. Abrí el juego con SMAPI.
 
 ## Compilar
 
@@ -69,7 +75,7 @@ Cada viewer puede usar un comando cada 10 minutos, y hay 30 segundos de espera e
 ## Cartas de viewers
 
 1. En Twitch, creá una recompensa de puntos de canal llamada `Send a letter` y activá la opción que le pide un texto al viewer. El costo y el cooldown se configuran ahí.
-2. Cada canje llega como carta al buzón a la mañana siguiente, firmada por el viewer y a veces con un regalo. Las cartas leídas quedan en la pestaña de Colecciones.
+2. Cada canje llega como carta al buzón a la mañana siguiente, firmada por el viewer y a veces con un regalo. Las cartas leídas quedan en la pestaña de Colecciones, con un sobre violeta y después de las cartas del juego.
 
 | Opción | Qué hace |
 |---|---|

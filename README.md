@@ -11,12 +11,18 @@ A Stardew Valley mod (SMAPI) which lets Twitch viewers take part in the streamer
 
 It works with channel points, bits and chat commands. It connects directly to Twitch, with no third-party service.
 
-**Status:** 0.1.0, in development.
+**Status:** 0.9.0 beta. See the [changelog](CHANGELOG.md).
 
 ## Requirements
 
 - Stardew Valley 1.6.9 or later and [SMAPI](https://smapi.io) 4.1 or later
 - [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) (optional)
+
+## Install
+
+1. Install SMAPI.
+2. Download the mod from the [releases page](https://github.com/GeekyBear/valley-stream/releases) and unzip it into `Stardew Valley/Mods`.
+3. Run the game using SMAPI.
 
 ## Connect to Twitch
 
@@ -32,7 +38,7 @@ Channel points and bits need an affiliate or partner channel. Polls and chat mod
 ### Viewer letters
 
 1. In Twitch, create a channel point reward named `Send a letter`, and turn on the option which asks the viewer for text. You set its cost and cooldown there.
-2. Each redemption arrives as a letter the next morning, signed by the viewer and sometimes with a gift. You can read old letters again in the Collections tab.
+2. Each redemption arrives as a letter the next morning, signed by the viewer and sometimes with a gift. You can read old letters again in the Collections tab, where they have a purple envelope and are shown after the game's own letters.
 
 | Option | What it does |
 |---|---|

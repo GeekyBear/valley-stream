@@ -18,3 +18,8 @@ TestResults/
 # OS
 Thumbs.db
 .DS_Store
+
+# Private notes and release files
+CLAUDE.md
+PROMPTS.md
+release/

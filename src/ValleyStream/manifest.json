@@ -1,12 +1,12 @@
 {
   "Name": "Valley Stream",
   "Author": "GeekyBear",
-  "Version": "0.1.0",
+  "Version": "0.9.0",
   "Description": "Lets your Twitch viewers take part in your farm in a cozy way, without ever breaking your save.",
   "UniqueID": "GeekyBear.ValleyStream",
   "EntryDll": "ValleyStream.dll",
   "MinimumApiVersion": "4.1.0",
-  "UpdateKeys": [],
+  "UpdateKeys": [ "GitHub:GeekyBear/valley-stream" ],
   "Dependencies": [
     {
       "UniqueID": "spacechase0.GenericModConfigMenu",

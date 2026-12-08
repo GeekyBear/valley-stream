@@ -3,7 +3,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <RootNamespace>ValleyStream</RootNamespace>
     <AssemblyName>ValleyStream</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.9.0</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
