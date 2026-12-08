@@ -1,0 +1,20 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.zip
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# NuGet / tests
+*.nupkg
+TestResults/
+
+# OS
+Thumbs.db
+.DS_Store
