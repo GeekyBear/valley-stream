@@ -13,6 +13,22 @@ internal sealed class EventSubClient
     private const string RedemptionType = "channel.channel_points_custom_reward_redemption.add";
     private const string CheerType = "channel.cheer";
     private const string ChatType = "channel.chat.message";
+    private const string SubscribeType = "channel.subscribe";
+    private const string ResubType = "channel.subscription.message";
+    private const string GiftSubsType = "channel.subscription.gift";
+    private const string FollowType = "channel.follow";
+
+    /// <summary>The event types to receive, and the permission each one needs.</summary>
+    private static readonly (string Type, string Scope)[] EventTypes =
+    {
+        (RedemptionType, TwitchAuth.RedemptionsScope),
+        (CheerType, TwitchAuth.BitsScope),
+        (ChatType, TwitchAuth.ChatScope),
+        (SubscribeType, TwitchAuth.SubscriptionsScope),
+        (ResubType, TwitchAuth.SubscriptionsScope),
+        (GiftSubsType, TwitchAuth.SubscriptionsScope),
+        (FollowType, TwitchAuth.FollowersScope)
+    };
 
     private const int MaxMessageBytes = 1024 * 1024;
     private const int MaxRememberedIds = 1000;
@@ -62,6 +78,11 @@ internal sealed class EventSubClient
         HashSet<string> reportedTypes = new();
         int failures = 0;
 
+        // Sessions approved before the mod asked for a permission don't have it, so skip those events until the streamer signs in again.
+        string[] missingScopes = EventTypes.Select(entry => entry.Scope).Distinct().Where(scope => !HasScope(account, scope)).ToArray();
+        if (missingScopes.Length > 0)
+            this.OnNotice(new MissingScopesNotice(missingScopes));
+
         while (true)
         {
             ct.ThrowIfCancellationRequested();
@@ -95,7 +116,7 @@ internal sealed class EventSubClient
         try
         {
             // Subscribe in parallel, since Twitch closes the connection if nothing is subscribed within 10 seconds.
-            string[] types = { RedemptionType, CheerType, ChatType };
+            string[] types = EventTypes.Where(entry => HasScope(account, entry.Scope)).Select(entry => entry.Type).ToArray();
             SubscribeResult[] results = await Task.WhenAll(types.Select(type => this.SubscribeAsync(type, account, connection.SessionId, reportedTypes, sessionCts.Token))).ConfigureAwait(false);
             if (!results.Contains(SubscribeResult.Active))
                 throw new InvalidOperationException("Twitch didn't accept any subscription.");
@@ -302,6 +323,19 @@ internal sealed class EventSubClient
                 TwitchUser? user = data.GetProperty("is_anonymous").GetBoolean() ? null : ParseUser(data, "user");
                 return new CheerEvent(id, user, timestamp, data.GetProperty("bits").GetInt32(), data.GetRequiredString("message"));
 
+            case SubscribeType:
+                return new SubscriptionEvent(id, ParseUser(data, "user"), timestamp, data.GetRequiredString("tier"), data.GetProperty("is_gift").GetBoolean());
+
+            case ResubType:
+                return new ResubEvent(id, ParseUser(data, "user"), timestamp, data.GetRequiredString("tier"), data.GetProperty("cumulative_months").GetInt32());
+
+            case GiftSubsType:
+                TwitchUser? gifter = data.GetProperty("is_anonymous").GetBoolean() ? null : ParseUser(data, "user");
+                return new GiftSubsEvent(id, gifter, timestamp, data.GetRequiredString("tier"), data.GetProperty("total").GetInt32());
+
+            case FollowType:
+                return new FollowEvent(id, ParseUser(data, "user"), timestamp);
+
             case ChatType:
                 // In a shared chat, ignore messages sent in the other channels.
                 if (data.TryGetProperty("source_broadcaster_user_id", out JsonElement source) && source.GetString() is { } sourceId && sourceId != data.GetRequiredString("broadcaster_user_id"))
@@ -312,6 +346,12 @@ internal sealed class EventSubClient
             default:
                 return null;
         }
+    }
+
+    /// <summary>Whether the streamer approved a permission. If Twitch didn't list the permissions, assume they did.</summary>
+    private static bool HasScope(TwitchAccount account, string scope)
+    {
+        return account.Scopes.Count == 0 || account.Scopes.Contains(scope);
     }
 
     private static TwitchUser ParseUser(JsonElement data, string prefix)
@@ -404,11 +444,13 @@ internal sealed class EventSubClient
         Dictionary<string, string> condition = new() { ["broadcaster_user_id"] = account.UserId };
         if (type == ChatType)
             condition["user_id"] = account.UserId;
+        if (type == FollowType)
+            condition["moderator_user_id"] = account.UserId;
 
         string body = JsonSerializer.Serialize(new
         {
             type,
-            version = "1",
+            version = type == FollowType ? "2" : "1",
             condition,
             transport = new { method = "websocket", session_id = sessionId }
         });

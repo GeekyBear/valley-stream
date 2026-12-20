@@ -35,6 +35,31 @@ internal sealed class TestCommands
         this.Add("vs_test_mail", "command.test-mail.description", args => args.Length < 1 ? null : Redeem(args[0], this.Config.ViewerMail.RewardName, JoinFrom(args, 1)));
         this.Add("vs_test_vote", "command.test-vote.description", args => args.Length != 2 ? null : Chat(args[0], $"!{args[1].TrimStart('!')}"));
         this.Add("vs_test_name", "command.test-name.description", args => args.Length != 1 ? null : Redeem(args[0], this.Config.AnimalNaming.RewardName, ""));
+        this.Add("vs_test_junimo", "command.test-junimo.description", args =>
+        {
+            if (args.Length is < 1 or > 4)
+                return null;
+
+            string user = args[0];
+            string kind = args.Length > 1 ? args[1].ToLowerInvariant() : "sub";
+            int count = 1;
+            if (args.Length > 2 && (!int.TryParse(args[2], out count) || count < 1))
+                return null;
+            string tier = args.Length > 3 ? args[3] switch { "1" => "1000", "2" => "2000", "3" => "3000", _ => "" } : "1000";
+            if (tier.Length == 0)
+                return null;
+
+            TwitchUser viewer = new(user, user);
+            return kind switch
+            {
+                "sub" => new SubscriptionEvent(NewId(), viewer, DateTimeOffset.UtcNow, tier, IsGift: false),
+                "resub" => new ResubEvent(NewId(), viewer, DateTimeOffset.UtcNow, tier, Math.Max(2, count)),
+                "gift" => new GiftSubsEvent(NewId(), viewer, DateTimeOffset.UtcNow, tier, count),
+                "anongift" => new GiftSubsEvent(NewId(), null, DateTimeOffset.UtcNow, tier, count),
+                "follow" => new FollowEvent(NewId(), viewer, DateTimeOffset.UtcNow),
+                _ => null
+            };
+        });
         this.Add("vs_test_gift", "command.test-gift.description", args => args.Length switch
         {
             1 => Redeem(args[0], this.Config.ChatGifts.RewardName, ""),

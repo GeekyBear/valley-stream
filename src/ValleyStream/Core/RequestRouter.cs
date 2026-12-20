@@ -16,7 +16,7 @@ internal sealed class RequestRouter
 
     /// <summary>Get what the viewer asked for, or <c>null</c> if the event isn't a request or its feature is disabled.</summary>
     /// <param name="twitchEvent">The Twitch event.</param>
-    /// <param name="acceptCommands">Whether chat commands can be used now.</param>
+    /// <param name="acceptCommands">Whether free requests, like chat commands and follows, can be used now.</param>
     /// <param name="now">The current time.</param>
     public ViewerRequest? Route(TwitchEvent twitchEvent, bool acceptCommands, DateTimeOffset now)
     {
@@ -34,6 +34,28 @@ internal sealed class RequestRouter
             case CheerEvent cheer:
                 return this.Config.ChatGifts.Enabled && cheer.Bits >= this.Config.ChatGifts.MinBits
                     ? ViewerRequest.Create(RequestKind.Gift, cheer.User)
+                    : null;
+
+            case SubscriptionEvent sub:
+                // the gifter gets the Junimo instead
+                return this.Config.JunimoVisits.Enabled && this.Config.JunimoVisits.Subs && !sub.IsGift
+                    ? ViewerRequest.CreateVisit(sub.User, VisitReason.Subscription, sub.Tier)
+                    : null;
+
+            case ResubEvent resub:
+                return this.Config.JunimoVisits.Enabled && this.Config.JunimoVisits.Subs
+                    ? ViewerRequest.CreateVisit(resub.User, VisitReason.Resub, resub.Tier, resub.CumulativeMonths)
+                    : null;
+
+            case GiftSubsEvent gift:
+                return this.Config.JunimoVisits.Enabled && this.Config.JunimoVisits.GiftedSubs
+                    ? ViewerRequest.CreateVisit(gift.User, VisitReason.GiftedSubs, gift.Tier, gift.Total)
+                    : null;
+
+            // Follows are free, so only accept them while playing, like chat commands.
+            case FollowEvent follow when acceptCommands:
+                return this.Config.JunimoVisits.Enabled && this.Config.JunimoVisits.Follows && follow.User is not null
+                    ? ViewerRequest.CreateVisit(follow.User, VisitReason.Follow)
                     : null;
 
             case ChatMessageEvent chat when acceptCommands && this.Config.ChatMode.Enabled:
