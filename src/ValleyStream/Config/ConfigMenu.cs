@@ -66,6 +66,24 @@ internal sealed class ConfigMenu
         this.AddNumber(menu, "min-bits", () => config.ChatGifts.MinBits, value => config.ChatGifts.MinBits = value);
         this.AddList(menu, "items", () => config.ChatGifts.ItemIds, value => config.ChatGifts.ItemIds = value);
 
+        this.AddSection(menu, "junimos");
+        this.AddBool(menu, "enabled", () => config.JunimoVisits.Enabled, value => config.JunimoVisits.Enabled = value);
+        this.AddBool(menu, "junimo-subs", () => config.JunimoVisits.Subs, value => config.JunimoVisits.Subs = value);
+        this.AddBool(menu, "junimo-gifted-subs", () => config.JunimoVisits.GiftedSubs, value => config.JunimoVisits.GiftedSubs = value);
+        this.AddBool(menu, "junimo-follows", () => config.JunimoVisits.Follows, value => config.JunimoVisits.Follows = value);
+        this.AddNumber(menu, "junimo-seconds", () => config.JunimoVisits.VisitSeconds, value => config.JunimoVisits.VisitSeconds = value, JunimoVisitsConfig.MinVisitSeconds, JunimoVisitsConfig.MaxVisitSeconds, 15, this.FormatSeconds);
+        this.AddNumber(menu, "junimo-max", () => config.JunimoVisits.MaxVisible, value => config.JunimoVisits.MaxVisible = value, 1, JunimoVisitsConfig.MaxVisibleLimit);
+        this.AddBool(menu, "junimo-gift", () => config.JunimoVisits.LeaveGift, value => config.JunimoVisits.LeaveGift = value);
+        this.AddBool(menu, "junimo-wrap", () => config.JunimoVisits.WrapGift, value => config.JunimoVisits.WrapGift = value);
+        this.AddList(menu, "items", () => config.JunimoVisits.GiftItemIds, value => config.JunimoVisits.GiftItemIds = value);
+        this.AddBool(menu, "junimo-help", () => config.JunimoVisits.HelpWithCrops, value => config.JunimoVisits.HelpWithCrops = value);
+        this.AddBool(menu, "junimo-colors", () => config.JunimoVisits.ChatColors, value => config.JunimoVisits.ChatColors = value);
+        this.AddBool(menu, "junimo-reactions", () => config.JunimoVisits.ChatReactions, value => config.JunimoVisits.ChatReactions = value);
+        this.AddList(menu, "junimo-color-commands", () => config.JunimoVisits.ColorCommands, value => config.JunimoVisits.ColorCommands = value);
+        this.AddList(menu, "junimo-wave-commands", () => config.JunimoVisits.WaveCommands, value => config.JunimoVisits.WaveCommands = value);
+        this.AddList(menu, "junimo-dance-commands", () => config.JunimoVisits.DanceCommands, value => config.JunimoVisits.DanceCommands = value);
+        menu.AddKeybindList(this.Manifest, () => config.JunimoVisits.NameTagKey, value => config.JunimoVisits.NameTagKey = value, this.Text("config.junimo-tag-key.name"), this.Text("config.junimo-tag-key.tooltip"));
+
         this.AddSection(menu, "chat-mode");
         menu.AddParagraph(this.Manifest, this.Text("config.chat-mode.description"));
         this.AddBool(menu, "enabled", () => config.ChatMode.Enabled, value => config.ChatMode.Enabled = value);

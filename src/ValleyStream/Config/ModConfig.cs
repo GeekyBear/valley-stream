@@ -10,6 +10,7 @@ internal sealed class ModConfig
     public AnimalNamingConfig AnimalNaming { get; set; } = new();
     public ChatGiftsConfig ChatGifts { get; set; } = new();
     public ChatModeConfig ChatMode { get; set; } = new();
+    public JunimoVisitsConfig JunimoVisits { get; set; } = new();
 
     /// <summary>The words or phrases which make viewer text wait for the streamer's approval.</summary>
     public List<string> BlockedWords { get; set; } = new()
@@ -26,6 +27,7 @@ internal sealed class ModConfig
         this.AnimalNaming = other.AnimalNaming;
         this.ChatGifts = other.ChatGifts;
         this.ChatMode = other.ChatMode;
+        this.JunimoVisits = other.JunimoVisits;
         this.BlockedWords = other.BlockedWords;
     }
 
@@ -55,6 +57,15 @@ internal sealed class ModConfig
         this.ChatMode.LetterCommands ??= new();
         this.ChatMode.NameCommands ??= new();
         this.ChatMode.GiftCommands ??= new();
+
+        this.JunimoVisits ??= new();
+        this.JunimoVisits.VisitSeconds = Math.Clamp(this.JunimoVisits.VisitSeconds, JunimoVisitsConfig.MinVisitSeconds, JunimoVisitsConfig.MaxVisitSeconds);
+        this.JunimoVisits.MaxVisible = Math.Clamp(this.JunimoVisits.MaxVisible, 1, JunimoVisitsConfig.MaxVisibleLimit);
+        this.JunimoVisits.GiftItemIds ??= new();
+        this.JunimoVisits.ColorCommands ??= new();
+        this.JunimoVisits.WaveCommands ??= new();
+        this.JunimoVisits.DanceCommands ??= new();
+        this.JunimoVisits.NameTagKey ??= new();
 
         this.BlockedWords ??= new();
     }
@@ -155,4 +166,68 @@ internal sealed class ChatModeConfig
 
     /// <summary>The commands which send a gift, without the <c>!</c>.</summary>
     public List<string> GiftCommands { get; set; } = new() { "regalo", "gift" };
+}
+
+/// <summary>The options for Junimos which visit the farm when viewers subscribe.</summary>
+internal sealed class JunimoVisitsConfig
+{
+    public const int MinVisitSeconds = 15;
+    public const int MaxVisitSeconds = 300;
+    public const int MaxVisibleLimit = 3;
+
+    public bool Enabled { get; set; } = true;
+
+    /// <summary>Whether new subs and resubs send a Junimo.</summary>
+    public bool Subs { get; set; } = true;
+
+    /// <summary>Whether gifting subs sends one Junimo for the gifter.</summary>
+    public bool GiftedSubs { get; set; } = true;
+
+    /// <summary>Whether a viewer's first follow sends a Junimo, for channels which aren't affiliates.</summary>
+    public bool Follows { get; set; }
+
+    /// <summary>How long each Junimo stays.</summary>
+    public int VisitSeconds { get; set; } = 60;
+
+    /// <summary>How many Junimos can visit at once. The others wait their turn.</summary>
+    public int MaxVisible { get; set; } = MaxVisibleLimit;
+
+    /// <summary>Whether a Junimo leaves a small gift when it goes home.</summary>
+    public bool LeaveGift { get; set; } = true;
+
+    /// <summary>Whether the gift is left in a gift box, instead of dropped next to the player.</summary>
+    public bool WrapGift { get; set; }
+
+    /// <summary>The items a Junimo can leave.</summary>
+    public List<string> GiftItemIds { get; set; } = new()
+    {
+        "(O)18",  // daffodil
+        "(O)22",  // dandelion
+        "(O)296", // salmonberry
+        "(O)399", // spring onion
+        "(O)404", // common mushroom
+        "(O)410", // blackberry
+        "(O)420"  // red mushroom
+    };
+
+    /// <summary>Whether a Junimo waters a few dry crops near the player.</summary>
+    public bool HelpWithCrops { get; set; }
+
+    /// <summary>Whether viewers can choose their Junimo's color in chat.</summary>
+    public bool ChatColors { get; set; } = true;
+
+    /// <summary>Whether viewers can make their visiting Junimo wave or dance in chat.</summary>
+    public bool ChatReactions { get; set; } = true;
+
+    /// <summary>The commands which choose a color, without the <c>!</c>.</summary>
+    public List<string> ColorCommands { get; set; } = new() { "junimo" };
+
+    /// <summary>The commands which make a visiting Junimo wave, without the <c>!</c>.</summary>
+    public List<string> WaveCommands { get; set; } = new() { "wave", "saludar" };
+
+    /// <summary>The commands which make a visiting Junimo dance, without the <c>!</c>.</summary>
+    public List<string> DanceCommands { get; set; } = new() { "dance", "bailar" };
+
+    /// <summary>The key which shows or hides the name tags, for clean screenshots.</summary>
+    public KeybindList NameTagKey { get; set; } = KeybindList.Parse("F9");
 }

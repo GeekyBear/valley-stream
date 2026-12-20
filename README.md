@@ -8,10 +8,11 @@ A Stardew Valley mod (SMAPI) which lets Twitch viewers take part in the streamer
 - **Polls:** chat votes on what you do next, with the results on screen.
 - **Animal names:** your next farm animal is named after a viewer.
 - **Gifts:** viewers send items from a list you choose.
+- **Junimo visits:** when someone subscribes, a Junimo with their name visits your farm.
 
 It works with channel points, bits and chat commands. It connects directly to Twitch, with no third-party service.
 
-**Status:** 0.9.0 beta. See the [changelog](CHANGELOG.md).
+**Status:** 0.10.0 beta. See the [changelog](CHANGELOG.md).
 
 ## Requirements
 
@@ -67,6 +68,31 @@ With the `Send a gift` reward, or 100 or more bits in a single message, a random
 
 Options: `ChatGifts.Enabled`, `RewardName`, `MinBits` and `ItemIds`.
 
+### Junimo visits
+
+When a viewer subscribes, resubscribes or gifts subs, a Junimo with their name appears next to you. It wanders around, hops and waves for about a minute, and leaves a small gift when it goes home. Someone who gifts subs gets one Junimo, labeled with how many they gifted.
+
+- Up to 3 Junimos visit at once, and the rest wait their turn. Junimos waiting are kept if you close the game.
+- They only visit outdoors, never in the mines or during menus, cutscenes or festivals. If you go inside, they wait for you to come back out.
+- They're never saved: they go home before you sleep, and come back the next day if their visit was interrupted. Removing the mod can't break your save.
+- A viewer's Junimo is always the same. Its color depends on the sub tier, or viewers can choose it in chat with `!junimo blue` (or `green`, `purple`, `pink`, `red`, `orange`, `yellow`, `teal`, `white`, `gray`).
+- Viewers with a visiting Junimo can make it wave with `!wave` or dance with `!dance`.
+- Every Junimo which visited is in the Junimo album, in a new tab of the Collections menu.
+- Press `F9` to hide the name tags, for clean screenshots.
+
+Subs need an affiliate or partner channel. Channels which aren't affiliates can turn on Junimos for first follows instead. If you connected Twitch before this feature existed, enter `vs_login` again to approve the new permissions.
+
+| Option | What it does |
+|---|---|
+| `JunimoVisits.Enabled` | Turns Junimo visits on or off. |
+| `Subs`, `GiftedSubs`, `Follows` | What sends a Junimo. Follows are off by default. |
+| `VisitSeconds` | How long each Junimo stays. |
+| `MaxVisible` | How many Junimos can visit at once, from 1 to 3. |
+| `LeaveGift`, `WrapGift`, `GiftItemIds` | The gift: whether there is one, whether it's in a gift box, and the possible items. |
+| `HelpWithCrops` | If `true`, each Junimo waters up to 3 dry crops near you. |
+| `ChatColors`, `ChatReactions` | Whether viewers can choose colors, and wave or dance. |
+| `NameTagKey` | The key which shows or hides the name tags. |
+
 ### Chat mode
 
 For channels without channel points. It's off by default; turn it on with `ChatMode.Enabled`.
@@ -96,6 +122,9 @@ Enter these in the SMAPI window.
 | `vs_names list`, `approve` or `reject` | Same as `vs_mail`, for animal names. |
 | `vs_poll <seconds> "<question>" "<option 1>" "<option 2>"` | Starts a poll, with 2 to 4 options. |
 | `vs_poll stop` | Ends the poll and shows the result. |
+| `vs_junimos list` | Shows the Junimos visiting and waiting. |
+| `vs_junimos home` | Sends the visiting Junimos home now, with their gifts. |
+| `vs_junimos clear` | Removes the Junimos waiting their turn. |
 
 These simulate viewers, so you can try the mod without Twitch:
 
@@ -105,6 +134,7 @@ These simulate viewers, so you can try the mod without Twitch:
 | `vs_test_vote <user> <number>` | Simulates a vote. |
 | `vs_test_name <user>` | Simulates an animal name request. |
 | `vs_test_gift <user> [bits]` | Simulates a gift with channel points, or with bits if you specify them. |
+| `vs_test_junimo <user> [sub\|resub\|gift\|anongift\|follow] [number] [tier]` | Simulates a Junimo visit. The number is the months for a resub, or the subs gifted. |
 | `vs_test_event <chat\|cheer\|redeem> <user> <text>` | Simulates any Twitch event. |
 | `vs_hello` | Shows a test message in the game. |
 
@@ -116,7 +146,7 @@ Twitch doesn't resend redemptions made while the game is closed, so it's a good 
 
 ## Privacy
 
-Your Twitch session is saved in SMAPI's global data (`%appdata%\StardewValley\.smapi\mod-data`), outside the mod folder. Don't share that file: it gives read access to your chat, redemptions and bits.
+Your Twitch session is saved in SMAPI's global data (`%appdata%\StardewValley\.smapi\mod-data`), outside the mod folder. Don't share that file: it gives read access to your chat, redemptions, bits, subs and followers.
 
 ## Compile the mod
 

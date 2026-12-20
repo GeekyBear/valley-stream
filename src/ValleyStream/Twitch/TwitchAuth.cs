@@ -5,7 +5,10 @@ using System.Text.Json;
 namespace ValleyStream.Twitch;
 
 /// <summary>The signed-in Twitch account.</summary>
-internal sealed record TwitchAccount(string UserId, string Login);
+/// <param name="UserId">The account ID.</param>
+/// <param name="Login">The account name.</param>
+/// <param name="Scopes">The permissions the streamer approved.</param>
+internal sealed record TwitchAccount(string UserId, string Login, IReadOnlySet<string> Scopes);
 
 /// <summary>A pending sign-in. Only <see cref="UserCode"/> and <see cref="VerificationUri"/> may be shown.</summary>
 internal sealed class DeviceLogin
@@ -39,7 +42,13 @@ internal sealed class LoginFailedException : Exception
 /// <summary>Signs in to Twitch as a public client. Must not reference Stardew Valley or SMAPI.</summary>
 internal sealed class TwitchAuth
 {
-    private const string Scopes = "channel:read:redemptions bits:read user:read:chat";
+    public const string RedemptionsScope = "channel:read:redemptions";
+    public const string BitsScope = "bits:read";
+    public const string ChatScope = "user:read:chat";
+    public const string SubscriptionsScope = "channel:read:subscriptions";
+    public const string FollowersScope = "moderator:read:followers";
+
+    private const string Scopes = $"{RedemptionsScope} {BitsScope} {ChatScope} {SubscriptionsScope} {FollowersScope}";
 
     private readonly HttpClient Http;
     private readonly TwitchEndpoints Endpoints;
@@ -251,7 +260,17 @@ internal sealed class TwitchAuth
         response.EnsureSuccessStatusCode();
 
         using JsonDocument json = await ReadJsonAsync(response, ct).ConfigureAwait(false);
-        return new TwitchAccount(json.RootElement.GetRequiredString("user_id"), json.RootElement.GetRequiredString("login"));
+        HashSet<string> scopes = new();
+        if (json.RootElement.TryGetProperty("scopes", out JsonElement scopeList) && scopeList.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement scope in scopeList.EnumerateArray())
+            {
+                if (scope.GetString() is { } name)
+                    scopes.Add(name);
+            }
+        }
+
+        return new TwitchAccount(json.RootElement.GetRequiredString("user_id"), json.RootElement.GetRequiredString("login"), scopes);
     }
 
     private async Task<HttpResponseMessage> PostAsync(string path, CancellationToken ct, params (string Key, string Value)[] fields)

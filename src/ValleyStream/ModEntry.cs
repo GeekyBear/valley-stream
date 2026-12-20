@@ -32,6 +32,7 @@ internal sealed class ModEntry : Mod
     private AnimalNaming AnimalNaming = null!;
     private ChatGifts ChatGifts = null!;
     private ChatPolls ChatPolls = null!;
+    private JunimoVisits JunimoVisits = null!;
 
     /// <summary>Whether to show the next connection in the game. Automatic reconnections are only logged.</summary>
     private bool AnnounceConnection;
@@ -55,6 +56,9 @@ internal sealed class ModEntry : Mod
         this.ChatGifts = new ChatGifts(context, config, this.ViewerMail);
         this.ChatPolls = new ChatPolls(context, config);
         this.ChatPolls.Register();
+        this.JunimoVisits = new JunimoVisits(context, config);
+        this.JunimoVisits.Register();
+        new JunimoAlbum(context, () => this.JunimoVisits.Album).Register();
         new TestCommands(context, config, this.Events.Enqueue).Register();
 
         this.Twitch = new TwitchService(TwitchClientId, TwitchEndpoints.Production, new TokenStore(helper.Data), this.Events.Enqueue, this.Notices.Enqueue);
@@ -107,7 +111,10 @@ internal sealed class ModEntry : Mod
         this.LogTwitchEvent(twitchEvent);
 
         if (twitchEvent is ChatMessageEvent chat)
+        {
             this.ChatPolls.HandleChat(chat);
+            this.JunimoVisits.HandleChat(chat);
+        }
 
         bool isPlaying = Context.IsWorldReady && Context.IsMainPlayer;
         if (this.Router.Route(twitchEvent, acceptCommands: isPlaying, DateTimeOffset.UtcNow) is { } request)
@@ -128,6 +135,10 @@ internal sealed class ModEntry : Mod
 
             case RequestKind.Gift:
                 this.ChatGifts.SendGift(request);
+                break;
+
+            case RequestKind.JunimoVisit:
+                this.JunimoVisits.QueueVisit(request);
                 break;
         }
     }
@@ -160,6 +171,10 @@ internal sealed class ModEntry : Mod
             RewardRedeemedEvent redeemed => $"[redeem] {user}: {redeemed.RewardTitle} ({redeemed.Cost}) {redeemed.UserInput}",
             CheerEvent cheer => $"[cheer] {user}: {cheer.Bits} bits. {cheer.Message}",
             ChatMessageEvent chat => $"[chat] {user}: {chat.Text}",
+            SubscriptionEvent sub => $"[sub] {user}: tier {sub.Tier}{(sub.IsGift ? ", gifted" : "")}",
+            ResubEvent resub => $"[resub] {user}: tier {resub.Tier}, {resub.CumulativeMonths} months",
+            GiftSubsEvent gift => $"[gift subs] {user}: {gift.Total} tier {gift.Tier}",
+            FollowEvent => $"[follow] {user}",
             _ => $"[{twitchEvent.GetType().Name}] {user}"
         };
         this.Monitor.Log(message, twitchEvent is ChatMessageEvent ? LogLevel.Trace : LogLevel.Debug);
@@ -203,6 +218,11 @@ internal sealed class ModEntry : Mod
 
             case SubscriptionUnavailableNotice unavailable:
                 this.Monitor.Log(i18n.Get("twitch.subscription-unavailable", new { type = unavailable.Type, reason = unavailable.Reason }), LogLevel.Warn);
+                break;
+
+            case MissingScopesNotice missing:
+                this.Monitor.Log(i18n.Get("twitch.missing-scopes", new { scopes = string.Join(", ", missing.Scopes) }), LogLevel.Warn);
+                this.ShowHudMessage(i18n.Get("twitch.missing-scopes.hud"));
                 break;
 
             case DiagnosticNotice diagnostic:

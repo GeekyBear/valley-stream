@@ -4,7 +4,7 @@
 
 Mod de Stardew Valley (SMAPI) para que los viewers de Twitch participen en la partida del streamer de forma cozy, sin romperla nunca.
 
-**Estado:** 0.9.0 beta. Los [cambios de cada versión](CHANGELOG.md) están en inglés. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales y regalos del chat a la partida.
+**Estado:** 0.10.0 beta. Los [cambios de cada versión](CHANGELOG.md) están en inglés. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales, regalos del chat y visitas de Junimos a la partida.
 
 ## Requisitos
 
@@ -52,6 +52,10 @@ Si no encuentra el juego, indicale la ruta: `dotnet build -p:GamePath="D:\ruta\S
 | `vs_test_vote <usuario> <número>` | Simula un voto. |
 | `vs_test_name <usuario>` | Simula un pedido de nombre para un animal. |
 | `vs_test_gift <usuario> [bits]` | Simula un regalo con puntos, o con bits si los indicás. |
+| `vs_junimos list` | Muestra los Junimos de visita y los que esperan. |
+| `vs_junimos home` | Manda a casa a los Junimos de visita ahora, con sus regalos. |
+| `vs_junimos clear` | Saca a los Junimos que esperan su turno. |
+| `vs_test_junimo <usuario> [sub\|resub\|gift\|anongift\|follow] [número] [tier]` | Simula una visita de un Junimo. El número son los meses de una renovación, o las subs regaladas. |
 | `vs_hello` | Muestra un mensaje de prueba en el juego. |
 
 Los puntos de canal y los bits requieren un canal afiliado o partner. El chat funciona en cualquier canal.
@@ -98,6 +102,22 @@ Con la recompensa `Name an animal`, el próximo animal de granja que compres o n
 
 Con la recompensa `Send a gift`, o con 100 bits o más en un solo mensaje, llega por correo un item al azar de tu lista. Opciones: `ChatGifts.Enabled`, `RewardName`, `MinBits` e `ItemIds`.
 
+## Visitas de Junimos
+
+Cuando un viewer se suscribe, renueva o regala suscripciones, aparece al lado tuyo un Junimo con su nombre. Pasea, salta y saluda durante un minuto, y deja un regalito cuando se va. Quien regala subs recibe un solo Junimo, con un cartel de cuántas regaló.
+
+- Vienen hasta 3 Junimos a la vez, y los demás esperan su turno. Los que esperan se guardan aunque cierres el juego.
+- Solo aparecen al aire libre, nunca en las minas ni durante menús, escenas o festivales. Si entrás a algún lugar, te esperan hasta que salgas.
+- Nunca se guardan en la partida: se van antes de dormir, y vuelven al día siguiente si su visita quedó a medias. Sacar el mod no puede romper tu partida.
+- El Junimo de cada viewer es siempre el mismo. Su color depende del tier de la suscripción, o el viewer lo elige en el chat con `!junimo azul` (o `verde`, `violeta`, `rosa`, `rojo`, `naranja`, `amarillo`, `turquesa`, `blanco`, `gris`).
+- Los viewers con un Junimo de visita pueden hacerlo saludar con `!saludar` o bailar con `!bailar` (o `!wave` y `!dance`).
+- Todos los Junimos que vinieron quedan en el álbum de Junimos, en una pestaña nueva del menú de Colecciones.
+- Apretá `F9` para ocultar los nombres y sacar capturas limpias.
+
+Las suscripciones requieren un canal afiliado o partner. Los canales que no son afiliados pueden activar los Junimos para el primer follow. Si conectaste Twitch antes de que existiera esta función, escribí `vs_login` de nuevo para aprobar los permisos nuevos.
+
+Opciones, dentro de `JunimoVisits`: `Enabled`, `Subs`, `GiftedSubs`, `Follows` (apagado por defecto), `VisitSeconds`, `MaxVisible` (de 1 a 3), `LeaveGift`, `WrapGift` (el regalo viene en una caja), `GiftItemIds`, `HelpWithCrops` (si es `true`, cada Junimo riega hasta 3 cultivos secos cerca tuyo), `ChatColors`, `ChatReactions` y `NameTagKey`.
+
 ## Multijugador
 
 El mod solo funciona para quien crea la partida. Si te unís a la de otra persona, se desactiva y te avisa. Los pedidos con puntos o bits que lleguen mientras tanto se guardan para tu propia partida.
@@ -106,7 +126,7 @@ Si el juego está completamente cerrado, Twitch no reenvía los canjes: conviene
 
 ## Privacidad
 
-La sesión de Twitch se guarda en los datos globales de SMAPI (`%appdata%\StardewValley\.smapi\mod-data`), fuera de la carpeta del mod. No compartas ese archivo: da acceso de lectura a tu chat, canjes y bits.
+La sesión de Twitch se guarda en los datos globales de SMAPI (`%appdata%\StardewValley\.smapi\mod-data`), fuera de la carpeta del mod. No compartas ese archivo: da acceso de lectura a tu chat, canjes, bits, suscripciones y seguidores.
 
 ## Colaborar
 

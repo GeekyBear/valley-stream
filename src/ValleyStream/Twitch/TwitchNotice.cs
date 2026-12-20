@@ -26,3 +26,7 @@ internal sealed record SubscriptionUnavailableNotice(string Type, string Reason)
 
 /// <summary>Technical detail for the log.</summary>
 internal sealed record DiagnosticNotice(string Message) : TwitchNotice;
+
+/// <summary>The session was approved before the mod asked for some permissions, so the streamer must sign in again to use the features which need them.</summary>
+/// <param name="Scopes">The missing Twitch scopes.</param>
+internal sealed record MissingScopesNotice(IReadOnlyList<string> Scopes) : TwitchNotice;

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 (beta)
+
+- **Junimo visits:** when a viewer subscribes, resubscribes or gifts subs, a Junimo with their name visits the farm for a minute and leaves a small gift. Optionally also for first follows, and optionally it waters a few crops. Viewers choose its color with `!junimo <color>` and make it wave or dance in chat. Junimos which visited are in a new album tab in Collections, and `F9` hides their name tags. They're never saved, so removing the mod can't break a save.
+- New commands: `vs_junimos` and `vs_test_junimo`.
+- The mod now asks Twitch for permission to read subs and followers. If you connected before, enter `vs_login` again to use Junimo visits.
+- SMAPI now also checks Nexus Mods for updates.
+
+### Known limitations
+
+- Subs, resubs and gifted subs were tested with simulated events, but not yet on an affiliate channel. The same goes for channel points and bits.
+
 ## 0.9.0 (beta)
 
 First public version.
