@@ -1,0 +1,56 @@
+# Valley Stream roadmap
+
+This is a plan, not a promise. Priorities can change with feedback from streamers.
+
+## 0.9.x — Beta validation (now)
+- Test channel points and bits on a real affiliate channel.
+- Fix whatever comes up in those tests.
+- Add `Nexus:56607` to `UpdateKeys`.
+
+## 1.0 — Stable release
+- Everything in the affiliate checklist confirmed.
+- Published as a normal GitHub release (not a pre-release), so SMAPI update alerts work.
+
+## 1.1 — Junimo visits ⭐
+When someone subscribes, a Junimo with their name visits the farm.
+
+**Triggers**
+- New sub, resub, and gifted subs (one Junimo per gifter, with a "gifted N subs" label).
+- Follows, for channels that aren't affiliates (optional).
+- Test command: `vs_test_junimo <name>`.
+
+**Behaviour (configurable, default: visit + small gift)**
+1. Visit only: wanders near the player for about 60 seconds, hops and waves, then leaves.
+2. Visit + gift: leaves a small item from a configurable list when it leaves. Optionally wrapped as a "mystery gift".
+3. Help (opt-in): waters a few crops or harvests a little.
+
+**Look**
+- Uses the game's own Junimo sprites. No new art.
+- Colour by sub tier, or the colour the viewer picked.
+- Floating name tag, Junimo sounds and particles.
+
+**Personality**
+- Junimos remember their viewer: a resub brings back the same Junimo and colour.
+- Viewers pick their colour in chat, e.g. `!junimo blue`.
+- A Junimo album in Collections, next to the viewer letters.
+- Hotkey to hide name tags for clean screenshots.
+- Optional: chat reactions (`!wave`, `!dance`) for visiting Junimos.
+
+**Safety rules**
+- At most 3 Junimos at once; the rest wait in a queue.
+- Junimos are never saved: they leave before sleeping or saving, so removing the mod never breaks a save.
+- They only appear outdoors, never during menus, cutscenes, festivals or in the mines.
+- Host only in multiplayer, for now.
+
+## 1.2 — Community events
+- Raids: a special letter or gift from the raiding community.
+- Community bundle: chat pools channel points to unlock a reward.
+
+## Later (depending on feedback)
+- `!join`: any viewer can queue to visit as a Junimo, even without a sub.
+- Multiplayer support for farmhands.
+- More events: weather, NPC visits.
+- An API so other mods can add their own events.
+- Stardew Valley 1.7 compatibility (top priority as soon as it is released).
+
+Have an idea? Open an issue on GitHub or post on the Nexus page.

@@ -6,7 +6,7 @@
   "UniqueID": "GeekyBear.ValleyStream",
   "EntryDll": "ValleyStream.dll",
   "MinimumApiVersion": "4.1.0",
-  "UpdateKeys": [ "GitHub:GeekyBear/valley-stream" ],
+  "UpdateKeys": [ "Nexus:56607", "GitHub:GeekyBear/valley-stream" ],
   "Dependencies": [
     {
       "UniqueID": "spacechase0.GenericModConfigMenu",
