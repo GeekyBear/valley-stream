@@ -12,7 +12,7 @@ A Stardew Valley mod (SMAPI) which lets Twitch viewers take part in the streamer
 
 It works with channel points, bits and chat commands. It connects directly to Twitch, with no third-party service.
 
-**Status:** 0.9.0 beta. See the [changelog](CHANGELOG.md).
+**Status:** 0.10.0 beta. See the [changelog](CHANGELOG.md).
 
 ## Requirements
 

@@ -4,7 +4,7 @@
 
 Mod de Stardew Valley (SMAPI) para que los viewers de Twitch participen en la partida del streamer de forma cozy, sin romperla nunca.
 
-**Estado:** 0.9.0 beta. Los [cambios de cada versión](CHANGELOG.md) están en inglés. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales y regalos del chat a la partida.
+**Estado:** 0.10.0 beta. Los [cambios de cada versión](CHANGELOG.md) están en inglés. Se conecta a Twitch y lleva cartas, votaciones, nombres de animales, regalos del chat y visitas de Junimos a la partida.
 
 ## Requisitos
 

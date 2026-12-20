@@ -2,16 +2,16 @@
 
 This is a plan, not a promise. Priorities can change with feedback from streamers.
 
-## 0.9.x — Beta validation (now)
-- Test channel points and bits on a real affiliate channel.
+## 0.10.x — Beta validation (now)
+- Junimo visits, ahead of the original plan (see below).
+- Test channel points, bits and subs on a real affiliate channel.
 - Fix whatever comes up in those tests.
-- Add `Nexus:56607` to `UpdateKeys`.
 
 ## 1.0 — Stable release
 - Everything in the affiliate checklist confirmed.
 - Published as a normal GitHub release (not a pre-release), so SMAPI update alerts work.
 
-## 1.1 — Junimo visits ⭐
+## Junimo visits ⭐ (in 0.10.0 beta)
 When someone subscribes, a Junimo with their name visits the farm.
 
 **Triggers**
@@ -22,7 +22,7 @@ When someone subscribes, a Junimo with their name visits the farm.
 **Behaviour (configurable, default: visit + small gift)**
 1. Visit only: wanders near the player for about 60 seconds, hops and waves, then leaves.
 2. Visit + gift: leaves a small item from a configurable list when it leaves. Optionally wrapped as a "mystery gift".
-3. Help (opt-in): waters a few crops or harvests a little.
+3. Help (opt-in): waters a few crops. Harvesting was left out on purpose, because which crops to pick is the player's choice.
 
 **Look**
 - Uses the game's own Junimo sprites. No new art.
@@ -42,7 +42,7 @@ When someone subscribes, a Junimo with their name visits the farm.
 - They only appear outdoors, never during menus, cutscenes, festivals or in the mines.
 - Host only in multiplayer, for now.
 
-## 1.2 — Community events
+## 1.1 — Community events
 - Raids: a special letter or gift from the raiding community.
 - Community bundle: chat pools channel points to unlock a reward.
 
