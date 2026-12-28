@@ -15,7 +15,7 @@ internal sealed class ViewerMail
 
     private readonly FeatureContext Context;
     private readonly ModConfig Config;
-    private readonly ReviewCommand<ViewerLetter> Review;
+    private readonly ReviewQueue<ViewerLetter> Review;
 
     /// <summary>The letters for the loaded save, including those already read so they stay in the collections menu.</summary>
     private ViewerMailData Data = new();
@@ -24,15 +24,20 @@ internal sealed class ViewerMail
     {
         this.Context = context;
         this.Config = config;
-        this.Review = new ReviewCommand<ViewerLetter>(
+        this.Review = new ReviewQueue<ViewerLetter>(
             context,
             "vs_mail",
+            titleKey: "review-menu.letter",
+            getMenuKey: () => config.Review.MenuKey,
             getItems: () => this.Data.Letters,
             describe: letter => $"{this.GetDisplayName(letter)}: {this.GetText(letter)}",
             onApproved: letter => letter.ApprovedDay = Today,
             save: this.Save
         );
     }
+
+    /// <summary>Get the letters waiting for approval.</summary>
+    public IEnumerable<ReviewEntry> GetWaiting() => this.Review.GetEntries();
 
     private static int Today => SDate.Now().DaysSinceStart;
 
@@ -58,21 +63,22 @@ internal sealed class ViewerMail
 
         // Filter before splitting long words, so that can't be used to hide a blocked word.
         string text = LetterText.CleanText(request.Text, GameFont.CanDrawInLetter);
-        bool needsApproval = options.RequireApproval || this.Context.Filter.IsBlocked(text);
+        bool hasBlockedWords = this.Context.Filter.IsBlocked(text);
         string? gift = Random.Shared.Next(100) < options.GiftChance ? this.Context.ChooseItem(options.GiftItemIds) : null;
 
-        this.AddLetter(request, LetterText.BreakLongWords(text), gift, isChatGift: false, needsApproval);
+        this.AddLetter(request, LetterText.BreakLongWords(text), gift, isChatGift: false, needsApproval: options.RequireApproval, hasBlockedWords);
     }
 
     /// <summary>Send an item with a standard message. Only call this when the game is in a safe state.</summary>
     public void SendGift(ViewerRequest request, string itemId)
     {
-        this.AddLetter(request, text: "", itemId, isChatGift: true, needsApproval: false);
+        this.AddLetter(request, text: "", itemId, isChatGift: true, needsApproval: false, hasBlockedWords: false);
     }
 
-    private void AddLetter(ViewerRequest request, string text, string? giftItemId, bool isChatGift, bool needsApproval)
+    private void AddLetter(ViewerRequest request, string text, string? giftItemId, bool isChatGift, bool needsApproval, bool hasBlockedWords)
     {
         string name = this.Context.GetSafeName(request);
+        hasBlockedWords |= this.Context.Filter.IsBlocked(name);
         ViewerLetter letter = new()
         {
             Id = $"{this.Context.ModId}_Letter_{Guid.NewGuid():N}",
@@ -81,7 +87,8 @@ internal sealed class ViewerMail
             Text = text,
             GiftItemId = giftItemId,
             IsChatGift = isChatGift,
-            IsApproved = !needsApproval && !this.Context.Filter.IsBlocked(name),
+            IsApproved = !needsApproval && !hasBlockedWords,
+            HasBlockedWords = hasBlockedWords,
             ApprovedDay = Today
         };
         this.Data.Letters.Add(letter);

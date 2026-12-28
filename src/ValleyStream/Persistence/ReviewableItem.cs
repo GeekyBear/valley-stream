@@ -8,6 +8,9 @@ internal abstract class ReviewableItem
 
     public string UserName { get; set; } = "";
     public bool IsApproved { get; set; }
+
+    /// <summary>Whether the original text had blocked words when it arrived.</summary>
+    public bool HasBlockedWords { get; set; }
 }
 
 /// <summary>A letter from a viewer.</summary>

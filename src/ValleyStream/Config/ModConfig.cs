@@ -11,6 +11,7 @@ internal sealed class ModConfig
     public ChatGiftsConfig ChatGifts { get; set; } = new();
     public ChatModeConfig ChatMode { get; set; } = new();
     public JunimoVisitsConfig JunimoVisits { get; set; } = new();
+    public ReviewConfig Review { get; set; } = new();
 
     /// <summary>The words or phrases which make viewer text wait for the streamer's approval.</summary>
     public List<string> BlockedWords { get; set; } = new()
@@ -28,6 +29,7 @@ internal sealed class ModConfig
         this.ChatGifts = other.ChatGifts;
         this.ChatMode = other.ChatMode;
         this.JunimoVisits = other.JunimoVisits;
+        this.Review = other.Review;
         this.BlockedWords = other.BlockedWords;
     }
 
@@ -67,8 +69,18 @@ internal sealed class ModConfig
         this.JunimoVisits.DanceCommands ??= new();
         this.JunimoVisits.NameTagKey ??= new();
 
+        this.Review ??= new();
+        this.Review.MenuKey ??= new();
+
         this.BlockedWords ??= new();
     }
+}
+
+/// <summary>The options for approving what viewers send.</summary>
+internal sealed class ReviewConfig
+{
+    /// <summary>The key which opens the menu to approve or reject letters and names.</summary>
+    public KeybindList MenuKey { get; set; } = KeybindList.Parse("F7");
 }
 
 /// <summary>The options for viewer letters.</summary>

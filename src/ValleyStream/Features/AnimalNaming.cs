@@ -13,7 +13,7 @@ internal sealed class AnimalNaming
 
     private readonly FeatureContext Context;
     private readonly ModConfig Config;
-    private readonly ReviewCommand<AnimalNameRequest> Review;
+    private readonly ReviewQueue<AnimalNameRequest> Review;
 
     /// <summary>The animals already seen, so new ones can be detected.</summary>
     private readonly HashSet<long> KnownAnimals = new();
@@ -24,15 +24,20 @@ internal sealed class AnimalNaming
     {
         this.Context = context;
         this.Config = config;
-        this.Review = new ReviewCommand<AnimalNameRequest>(
+        this.Review = new ReviewQueue<AnimalNameRequest>(
             context,
             "vs_names",
+            titleKey: "review-menu.animal-name",
+            getMenuKey: () => config.Review.MenuKey,
             getItems: () => this.Data.Requests,
             describe: request => request.UserName,
             onApproved: _ => { },
             save: this.Save
         );
     }
+
+    /// <summary>Get the names waiting for approval.</summary>
+    public IEnumerable<ReviewEntry> GetWaiting() => this.Review.GetEntries();
 
     /// <summary>Register the game events and console commands.</summary>
     public void Register()
@@ -57,11 +62,13 @@ internal sealed class AnimalNaming
         if (name.Length == 0)
             return;
 
+        bool hasBlockedWords = this.Context.Filter.IsBlocked(name);
         AnimalNameRequest request = new()
         {
             Number = this.Review.GetNextNumber(),
             UserName = name,
-            IsApproved = !this.Config.AnimalNaming.RequireApproval && !this.Context.Filter.IsBlocked(name)
+            IsApproved = !this.Config.AnimalNaming.RequireApproval && !hasBlockedWords,
+            HasBlockedWords = hasBlockedWords
         };
         this.Data.Requests.Add(request);
         this.Save();

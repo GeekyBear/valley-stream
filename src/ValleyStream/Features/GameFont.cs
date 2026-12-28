@@ -20,6 +20,12 @@ internal static class GameFont
             || ExtendedLatinLetters.Contains(c);
     }
 
+    /// <summary>Replace characters a font can't draw, which may cause an error.</summary>
+    public static string ReplaceMissing(string text, SpriteFont font, char replacement)
+    {
+        return new string(text.Select(c => c == '\n' || font.Characters.Contains(c) ? c : replacement).ToArray());
+    }
+
     /// <summary>Remove characters a font can't draw, which may cause an error.</summary>
     public static string RemoveMissing(string text, SpriteFont font)
     {

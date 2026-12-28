@@ -98,16 +98,16 @@ internal sealed class PollMenu : IClickableMenu
         for (int i = 0; i < this.TextBoxes.Length; i++)
         {
             TextBox textBox = this.TextBoxes[i];
-            DrawText(b, this.Labels[i], this.xPositionOnScreen + Padding, textBox.Y + 12);
+            MenuDrawing.DrawText(b, this.Labels[i], this.xPositionOnScreen + Padding, textBox.Y + 12);
             textBox.Draw(b);
         }
 
         Rectangle secondsArea = new(this.LessTimeButton.Right, this.LessTimeButton.Y, this.MoreTimeButton.X - this.LessTimeButton.Right, this.LessTimeButton.Height);
-        DrawText(b, this.Context.Translate("poll-menu.duration"), this.xPositionOnScreen + Padding, this.LessTimeButton.Y + 8);
-        DrawButton(b, this.LessTimeButton, "-", enabled: this.Seconds > ChatPolls.MinSeconds);
-        DrawCentered(b, this.Context.Translate("config.seconds", new { seconds = this.Seconds }), secondsArea, Game1.textColor);
-        DrawButton(b, this.MoreTimeButton, "+", enabled: this.Seconds < ChatPolls.MaxSeconds);
-        DrawButton(b, this.StartButton, this.Context.Translate("poll-menu.start"), this.CanStart);
+        MenuDrawing.DrawText(b, this.Context.Translate("poll-menu.duration"), this.xPositionOnScreen + Padding, this.LessTimeButton.Y + 8);
+        MenuDrawing.DrawButton(b, this.LessTimeButton, "-", enabled: this.Seconds > ChatPolls.MinSeconds);
+        MenuDrawing.DrawCentered(b, this.Context.Translate("config.seconds", new { seconds = this.Seconds }), secondsArea, Game1.textColor);
+        MenuDrawing.DrawButton(b, this.MoreTimeButton, "+", enabled: this.Seconds < ChatPolls.MaxSeconds);
+        MenuDrawing.DrawButton(b, this.StartButton, this.Context.Translate("poll-menu.start"), this.CanStart);
 
         base.draw(b);
         this.drawMouse(b);
@@ -152,24 +152,5 @@ internal sealed class PollMenu : IClickableMenu
     {
         this.Seconds = Math.Clamp(this.Seconds + change, ChatPolls.MinSeconds, ChatPolls.MaxSeconds);
         Game1.playSound("smallSelect");
-    }
-
-    private static void DrawButton(SpriteBatch b, Rectangle area, string text, bool enabled)
-    {
-        bool isHovered = enabled && area.Contains(Game1.getMouseX(), Game1.getMouseY());
-        drawTextureBox(b, Game1.mouseCursors, new Rectangle(432, 439, 9, 9), area.X, area.Y, area.Width, area.Height, isHovered ? Color.Wheat : Color.White, 4f, drawShadow: false);
-        DrawCentered(b, text, area, enabled ? Game1.textColor : Color.Gray);
-    }
-
-    private static void DrawCentered(SpriteBatch b, string text, Rectangle area, Color color)
-    {
-        Vector2 size = Game1.smallFont.MeasureString(text);
-        Vector2 position = new(area.X + ((area.Width - size.X) / 2), area.Y + ((area.Height - size.Y) / 2) + 2);
-        Utility.drawTextWithShadow(b, text, Game1.smallFont, position, color);
-    }
-
-    private static void DrawText(SpriteBatch b, string text, int x, int y)
-    {
-        Utility.drawTextWithShadow(b, text, Game1.smallFont, new Vector2(x, y), Game1.textColor);
     }
 }
