@@ -93,6 +93,9 @@ internal sealed class ConfigMenu
         this.AddList(menu, "name-commands", () => config.ChatMode.NameCommands, value => config.ChatMode.NameCommands = value);
         this.AddList(menu, "gift-commands", () => config.ChatMode.GiftCommands, value => config.ChatMode.GiftCommands = value);
 
+        this.AddSection(menu, "review");
+        menu.AddKeybindList(this.Manifest, () => config.Review.MenuKey, value => config.Review.MenuKey = value, this.Text("config.review-key.name"), this.Text("config.review-key.tooltip"));
+
         // use a separate page so the blocked words aren't shown on stream by accident
         this.AddSection(menu, "filter");
         menu.AddPageLink(this.Manifest, FilterPageId, this.Text("config.filter.link"), this.Text("config.filter.warning"));

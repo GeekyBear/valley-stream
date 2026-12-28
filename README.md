@@ -50,6 +50,16 @@ Channel points and bits need an affiliate or partner channel. Polls and chat mod
 | `ViewerMail.GiftItemIds` | The IDs of the possible gifts. |
 | `BlockedWords` | Letters and names with these words wait for your approval. |
 
+### Approvals
+
+Letters and names wait for your approval if they have a word from `BlockedWords`, or if you turn on `RequireApproval`. When something is waiting, a message appears in the game.
+
+Press `F7` to review it. The menu shows one letter or name at a time, and tells you if it has blocked words. The content is hidden until you click `Show`, since your viewers may see that screen. To read it off stream, use `vs_mail list` or `vs_names list` in the SMAPI window.
+
+Rejecting asks you to click twice, since it can't be undone. Approved letters arrive the next morning.
+
+Option: `Review.MenuKey` (the key).
+
 ### Polls
 
 Press `F8` in the game to write and start a poll, or to end the current one. Viewers vote in chat with `!1`, `!2`, etc. Each viewer has one vote, and can change it until the poll ends.

@@ -58,6 +58,7 @@ internal sealed class ModEntry : Mod
         this.ChatPolls.Register();
         this.JunimoVisits = new JunimoVisits(context, config);
         this.JunimoVisits.Register();
+        new ReviewPanel(context, config, () => this.ViewerMail.GetWaiting().Concat(this.AnimalNaming.GetWaiting())).Register();
         new JunimoAlbum(context, () => this.JunimoVisits.Album).Register();
         new TestCommands(context, config, this.Events.Enqueue).Register();
 

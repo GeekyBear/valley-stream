@@ -90,6 +90,14 @@ Cada viewer puede usar un comando cada 10 minutos, y hay 30 segundos de espera e
 | `ViewerMail.GiftItemIds` | IDs de los regalos posibles. |
 | `BlockedWords` | Las cartas con estas palabras esperan tu aprobación. |
 
+## Aprobaciones
+
+Las cartas y los nombres esperan tu aprobación si tienen una palabra de `BlockedWords`, o si activás `RequireApproval`. Cuando algo espera, aparece un mensaje en el juego.
+
+Apretá `F7` para revisarlo. El menú muestra de a una carta o un nombre, y te avisa si tiene palabras bloqueadas. El contenido está oculto hasta que hagas clic en `Mostrar`, porque tus viewers podrían ver esa pantalla. Para leerlo fuera del stream, usá `vs_mail list` o `vs_names list` en la ventana de SMAPI.
+
+Rechazar pide dos clics, porque no se puede deshacer. Las cartas aprobadas llegan a la mañana siguiente. Opción: `Review.MenuKey` (la tecla).
+
 ## Votaciones
 
 Apretá `F8` en el juego para escribir y lanzar una votación, o para terminar la que está abierta. Los viewers votan en el chat con `!1`, `!2`, etc. Cada uno tiene un voto y puede cambiarlo hasta que termine. Funciona en cualquier canal. Opciones: `ChatPolls.Enabled`, `MenuKey` (la tecla) y `ResultSeconds` (cuánto se muestra el resultado).
